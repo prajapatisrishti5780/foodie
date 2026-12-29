@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu | Foodie</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <header class="site-header"><div class="container nav-wrap">
+    <a class="logo" href="index.html"><img class="logo-image" src="images/foodie-logo.svg" alt="Foodie"></a>
+    <button class="menu-toggle" aria-label="Toggle navigation"><img src="images/menu.svg" alt="" class="icon-image menu-icon"></button>
+    <nav class="main-nav"><a href="index.html">Home</a><a class="active" href="menu.html">Menu</a><a href="contact.html">Contact</a><a class="cart-link" href="cart.html">Cart <span class="cart-count">0</span></a></nav>
+  </div></header>
+  <main>
+    <section class="page-banner"><div class="container"><span class="eyebrow">MADE FRESH FOR YOU</span><h1>Explore our menu</h1><p>Find a new favourite or order a classic you already love.</p></div></section>
+    <section class="section container">
+      <div class="menu-toolbar"><div class="filter-list" id="category-filters">
+        <button class="filter-btn active" data-category="All">All</button>
+        <button class="filter-btn" data-category="Pizza">Pizza</button>
+        <button class="filter-btn" data-category="Burger">Burger</button>
+        <button class="filter-btn" data-category="Sandwich">Sandwich</button>
+        <button class="filter-btn" data-category="Pasta">Pasta</button>
+        <button class="filter-btn" data-category="Biryani">Biryani</button>
+        <button class="filter-btn" data-category="Desserts">Desserts</button>
+        <button class="filter-btn" data-category="Beverages">Beverages</button>
+      </div><input class="search-input" type="search" id="food-search" placeholder="Search food..."></div>
+      <div class="food-grid" id="menu-food-list"></div>
+      <p class="empty-message" id="no-food-message" style="display:none;">No food items found. Try another search.</p>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><a class="logo footer-logo" href="index.html"><img class="logo-image" src="images/foodie-logo.svg" alt="Foodie"></a><p>Fresh food, happy mood. Made for food lovers.</p><div class="footer-links"><a href="index.html">Home</a><a href="menu.html">Menu</a><a href="contact.html">Contact</a></div><small>© 2026 Foodie. Demo website for learning.</small></div></footer>
+</body>
+</html>
