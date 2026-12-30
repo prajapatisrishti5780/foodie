@@ -2,20 +2,118 @@
 
 // Sample food data. You can edit names, categories, prices and emojis here.
 var foodItems = [
-  { id: 1, name: "Margherita Pizza", category: "Pizza", price: 249, image: "images/margherita-pizza.svg", description: "Classic cheese, tomato and fresh basil." },
-  { id: 2, name: "Farmhouse Pizza", category: "Pizza", price: 329, image: "images/farmhouse-pizza.svg", description: "Loaded with fresh and colourful vegetables." },
-  { id: 3, name: "Classic Veg Burger", category: "Burger", price: 149, image: "images/classic-veg-burger.svg", description: "Crispy patty with lettuce and our special sauce." },
-  { id: 4, name: "Cheese Burger", category: "Burger", price: 189, image: "images/cheese-burger.svg", description: "A delicious burger with a cheesy centre." },
-  { id: 5, name: "Grilled Sandwich", category: "Sandwich", price: 129, image: "images/grilled-sandwich.svg", description: "Toasted bread with a fresh vegetable filling." },
-  { id: 6, name: "Paneer Sandwich", category: "Sandwich", price: 159, image: "images/paneer-sandwich.svg", description: "Soft paneer, herbs and crunchy vegetables." },
-  { id: 7, name: "White Sauce Pasta", category: "Pasta", price: 219, image: "images/white-sauce-pasta.svg", description: "Creamy pasta with herbs and vegetables." },
-  { id: 8, name: "Red Sauce Pasta", category: "Pasta", price: 199, image: "images/red-sauce-pasta.svg", description: "Tomato sauce pasta with a little extra flavour." },
-  { id: 9, name: "Veg Biryani", category: "Biryani", price: 229, image: "images/veg-biryani.svg", description: "Fragrant rice with spices and vegetables." },
-  { id: 10, name: "Paneer Biryani", category: "Biryani", price: 259, image: "images/paneer-biryani.svg", description: "Aromatic biryani with soft paneer pieces." },
-  { id: 11, name: "Chocolate Cake", category: "Desserts", price: 119, image: "images/chocolate-cake.svg", description: "A soft and rich chocolate treat." },
-  { id: 12, name: "Gulab Jamun", category: "Desserts", price: 89, image: "images/gulab-jamun.svg", description: "A sweet classic served as a dessert." },
-  { id: 13, name: "Cold Coffee", category: "Beverages", price: 99, image: "images/cold-coffee.svg", description: "Chilled coffee for a refreshing break." },
-  { id: 14, name: "Fresh Lime Soda", category: "Beverages", price: 69, image: "images/fresh-lime-soda.svg", description: "A fizzy, citrusy and refreshing drink." }
+  {
+    id: 1,
+    name: "Margherita Pizza",
+    category: "Pizza",
+    price: 249,
+    image: "images/margherita-pizza.svg",
+    description: "Classic cheese, tomato and fresh basil.",
+  },
+  {
+    id: 2,
+    name: "Farmhouse Pizza",
+    category: "Pizza",
+    price: 329,
+    image: "images/farmhouse-pizza.svg",
+    description: "Loaded with fresh and colourful vegetables.",
+  },
+  {
+    id: 3,
+    name: "Classic Veg Burger",
+    category: "Burger",
+    price: 149,
+    image: "images/classic-veg-burger.svg",
+    description: "Crispy patty with lettuce and our special sauce.",
+  },
+  {
+    id: 4,
+    name: "Cheese Burger",
+    category: "Burger",
+    price: 189,
+    image: "images/cheese-burger.svg",
+    description: "A delicious burger with a cheesy centre.",
+  },
+  {
+    id: 5,
+    name: "Grilled Sandwich",
+    category: "Sandwich",
+    price: 129,
+    image: "images/grilled-sandwich.svg",
+    description: "Toasted bread with a fresh vegetable filling.",
+  },
+  {
+    id: 6,
+    name: "Paneer Sandwich",
+    category: "Sandwich",
+    price: 159,
+    image: "images/paneer-sandwich.svg",
+    description: "Soft paneer, herbs and crunchy vegetables.",
+  },
+  {
+    id: 7,
+    name: "White Sauce Pasta",
+    category: "Pasta",
+    price: 219,
+    image: "images/white-sauce-pasta.svg",
+    description: "Creamy pasta with herbs and vegetables.",
+  },
+  {
+    id: 8,
+    name: "Red Sauce Pasta",
+    category: "Pasta",
+    price: 199,
+    image: "images/red-sauce-pasta.svg",
+    description: "Tomato sauce pasta with a little extra flavour.",
+  },
+  {
+    id: 9,
+    name: "Veg Biryani",
+    category: "Biryani",
+    price: 229,
+    image: "images/veg-biryani.svg",
+    description: "Fragrant rice with spices and vegetables.",
+  },
+  {
+    id: 10,
+    name: "Paneer Biryani",
+    category: "Biryani",
+    price: 259,
+    image: "images/paneer-biryani.svg",
+    description: "Aromatic biryani with soft paneer pieces.",
+  },
+  {
+    id: 11,
+    name: "Chocolate Cake",
+    category: "Desserts",
+    price: 119,
+    image: "images/chocolate-cake.svg",
+    description: "A soft and rich chocolate treat.",
+  },
+  {
+    id: 12,
+    name: "Gulab Jamun",
+    category: "Desserts",
+    price: 89,
+    image: "images/gulab-jamun.svg",
+    description: "A sweet classic served as a dessert.",
+  },
+  {
+    id: 13,
+    name: "Cold Coffee",
+    category: "Beverages",
+    price: 99,
+    image: "images/cold-coffee.svg",
+    description: "Chilled coffee for a refreshing break.",
+  },
+  {
+    id: 14,
+    name: "Fresh Lime Soda",
+    category: "Beverages",
+    price: 69,
+    image: "images/fresh-lime-soda.svg",
+    description: "A fizzy, citrusy and refreshing drink.",
+  },
 ];
 
 $(document).ready(function () {
@@ -47,9 +145,15 @@ $(document).ready(function () {
   $(document).on("click", ".add-btn", function () {
     var foodId = Number($(this).attr("data-id"));
     addToCart(foodId);
-    $(this).html("Added <img class=\"inline-icon\" src=\"images/check.svg\" alt=\"\">");
+    $(this).html(
+      'Added <img class="inline-icon" src="images/check.svg" alt="">',
+    );
     var button = $(this);
-    setTimeout(function () { button.html("Add to cart <img class=\"inline-icon\" src=\"images/plus.svg\" alt=\"\">"); }, 900);
+    setTimeout(function () {
+      button.html(
+        'Add to cart <img class="inline-icon" src="images/plus.svg" alt="">',
+      );
+    }, 900);
   });
 
   // Change item quantity in the cart.
@@ -79,7 +183,11 @@ $(document).ready(function () {
       return;
     }
     var customerName = $("#customer-name").val();
-    $("#success-message").text("Thanks, " + customerName + "! Your demo order has been placed successfully.");
+    $("#success-message").text(
+      "Thanks, " +
+        customerName +
+        "! Your demo order has been placed successfully.",
+    );
     $("#checkout-form").hide();
     $(".checkout-layout .summary-card").hide();
     $("#order-success").slideDown();
@@ -123,12 +231,28 @@ function showMenuFood() {
 
 // Create one food card.
 function createFoodCard(food) {
-  return '<article class="food-card">' +
-    '<div class="food-picture"><span class="food-category">' + food.category + '</span><img src="' + food.image + '" alt="' + food.name + '"></div>' +
-    '<div class="food-info"><h3>' + food.name + '</h3>' +
-    '<p class="food-description">' + food.description + '</p>' +
-    '<div class="food-bottom"><span class="food-price">₹' + food.price + '</span>' +
-    '<button class="add-btn" data-id="' + food.id + '">Add to cart <img class="inline-icon" src="images/plus.svg" alt=""></button></div></div></article>';
+  return (
+    '<article class="food-card">' +
+    '<div class="food-picture"><span class="food-category">' +
+    food.category +
+    '</span><img src="' +
+    food.image +
+    '" alt="' +
+    food.name +
+    '"></div>' +
+    '<div class="food-info"><h3>' +
+    food.name +
+    "</h3>" +
+    '<p class="food-description">' +
+    food.description +
+    "</p>" +
+    '<div class="food-bottom"><span class="food-price">₹' +
+    food.price +
+    "</span>" +
+    '<button class="add-btn" data-id="' +
+    food.id +
+    '">Add to cart <img class="inline-icon" src="images/plus.svg" alt=""></button></div></div></article>'
+  );
 }
 
 // Find a food item using its ID.
@@ -218,16 +342,36 @@ function showCartItems() {
   var cart = getCart();
   var html = "";
   if (cart.length === 0) {
-    html = '<div class="empty-cart"><img class="empty-cart-icon" src="images/cart.svg" alt=""><h3>Your cart is empty</h3><p>Looks like you have not added anything yet.</p><a class="btn btn-primary" href="menu.html">Browse menu</a></div>';
+    html =
+      '<div class="empty-cart"><img class="empty-cart-icon" src="images/cart.svg" alt=""><h3>Your cart is empty</h3><p>Looks like you have not added anything yet.</p><a class="btn btn-primary" href="menu.html">Browse menu</a></div>';
   } else {
     for (var i = 0; i < cart.length; i++) {
       var food = findFood(cart[i].id);
       if (!food) continue;
-      html += '<div class="cart-row"><div class="cart-thumb"><img src="' + food.image + '" alt="' + food.name + '"></div>' +
-        '<div class="cart-product"><strong>' + food.name + '</strong><small>₹' + food.price + ' each</small><br>' +
-        '<button class="remove-btn" data-id="' + food.id + '">Remove</button></div>' +
-        '<div class="quantity-control"><button class="quantity-minus" data-id="' + food.id + '" aria-label="Decrease quantity"><img src="images/minus.svg" alt=""></button><span>' + cart[i].quantity + '</span><button class="quantity-plus" data-id="' + food.id + '" aria-label="Increase quantity"><img src="images/plus.svg" alt=""></button></div>' +
-        '<div class="cart-row-price">₹' + (food.price * cart[i].quantity) + '</div></div>';
+      html +=
+        '<div class="cart-row"><div class="cart-thumb"><img src="' +
+        food.image +
+        '" alt="' +
+        food.name +
+        '"></div>' +
+        '<div class="cart-product"><strong>' +
+        food.name +
+        "</strong><small>₹" +
+        food.price +
+        " each</small><br>" +
+        '<button class="remove-btn" data-id="' +
+        food.id +
+        '">Remove</button></div>' +
+        '<div class="quantity-control"><button class="quantity-minus" data-id="' +
+        food.id +
+        '" aria-label="Decrease quantity"><img src="images/minus.svg" alt=""></button><span>' +
+        cart[i].quantity +
+        '</span><button class="quantity-plus" data-id="' +
+        food.id +
+        '" aria-label="Increase quantity"><img src="images/plus.svg" alt=""></button></div>' +
+        '<div class="cart-row-price">₹' +
+        food.price * cart[i].quantity +
+        "</div></div>";
     }
   }
   $("#cart-items").html(html);
@@ -237,8 +381,14 @@ function showCartItems() {
   $("#cart-delivery").text(delivery === 0 ? "FREE" : "₹" + delivery);
   $("#cart-total").text("₹" + (subtotal + delivery));
   $("#checkout-link").toggleClass("disabled-link", cart.length === 0);
-  if (cart.length === 0) $("#checkout-link").attr("href", "menu.html").text("Browse menu");
-  else $("#checkout-link").attr("href", "checkout.html").html("Continue to checkout <img class=\"inline-icon\" src=\"images/arrow-right.svg\" alt=\"\">");
+  if (cart.length === 0)
+    $("#checkout-link").attr("href", "menu.html").text("Browse menu");
+  else
+    $("#checkout-link")
+      .attr("href", "checkout.html")
+      .html(
+        'Continue to checkout <img class="inline-icon" src="images/arrow-right.svg" alt="">',
+      );
 }
 
 // Display the order summary on the checkout page.
@@ -248,14 +398,25 @@ function showCheckoutItems() {
   var html = "";
   for (var i = 0; i < cart.length; i++) {
     var food = findFood(cart[i].id);
-    if (food) html += '<div class="checkout-item"><span>' + food.name + ' × ' + cart[i].quantity + '</span><span>₹' + (food.price * cart[i].quantity) + '</span></div>';
+    if (food)
+      html +=
+        '<div class="checkout-item"><span>' +
+        food.name +
+        " × " +
+        cart[i].quantity +
+        "</span><span>₹" +
+        food.price * cart[i].quantity +
+        "</span></div>";
   }
-  if (cart.length === 0) html = '<p class="small-note">Your cart is empty. <a class="text-link" href="menu.html">Browse the menu</a>.</p>';
+  if (cart.length === 0)
+    html =
+      '<p class="small-note">Your cart is empty. <a class="text-link" href="menu.html">Browse the menu</a>.</p>';
   var subtotal = getSubtotal(cart);
   var delivery = subtotal === 0 || subtotal >= 499 ? 0 : 30;
   $("#checkout-items").html(html);
   $("#checkout-total").text("₹" + (subtotal + delivery));
-  if (cart.length === 0) $("#checkout-form button[type=submit]").prop("disabled", true);
+  if (cart.length === 0)
+    $("#checkout-form button[type=submit]").prop("disabled", true);
 }
 
 // If the menu page is opened from a category tile on the home page, select that category.
@@ -263,7 +424,9 @@ function readMenuCategory() {
   if ($("#menu-food-list").length === 0) return;
   var query = window.location.search;
   if (query.indexOf("category=") !== -1) {
-    var category = decodeURIComponent(query.split("category=")[1].split("&")[0]);
+    var category = decodeURIComponent(
+      query.split("category=")[1].split("&")[0],
+    );
     $(".filter-btn").each(function () {
       if ($(this).attr("data-category") === category) $(this).trigger("click");
     });
