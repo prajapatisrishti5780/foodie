@@ -1,6 +1,6 @@
-// Foodie demo website - simple jQuery interactions
+// Foodie project website - simple jQuery interactions
 
-// Sample food data. You can edit names, categories, prices and emojis here.
+// Sample food data
 var foodItems = [
   {
     id: 1,
